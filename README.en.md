@@ -4,6 +4,8 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
+**[Download kit (ZIP)](https://inematds.github.io/controle-al6/arquivos/controle-al6.zip) · [Read the PDF in Portuguese](https://inematds.github.io/controle-al6/arquivos/IA_Controle_AL6.pdf)**
+
 ## What it is
 
 You want AI to do its work and improve while keeping the rules you set under your control. Controle AL6 is a free simulation that runs on your computer. The AI proposes changes to a customer service case and goes through four safeguards (permissions outside its control, isolated testing, independent review with quarantine, and an external pause). It’s for anyone who uses AI or decides how it’s used. All it needs is Python 3. The simulation is for learning. It sends nothing and provides no protection for real AI systems.

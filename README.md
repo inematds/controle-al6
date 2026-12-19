@@ -4,6 +4,8 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
+**[Baixar kit (ZIP)](https://inematds.github.io/controle-al6/arquivos/controle-al6.zip) · [Ler PDF em português](https://inematds.github.io/controle-al6/arquivos/IA_Controle_AL6.pdf)**
+
 ## O que é
 
 Você quer deixar a IA trabalhar e melhorar, sem que ela ganhe o poder de mudar as regras que você definiu. O Controle AL6 é uma simulação gratuita que roda no seu computador: a IA propõe mudanças num caso de atendimento e passa por quatro travas (permissão fora do alcance, teste isolado, revisão independente com quarentena e pausa externa). Serve para quem usa ou decide o uso de IA. Precisa só de Python 3. É uma simulação didática: não envia nada e não deixa nenhuma IA real segura.
