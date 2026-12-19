@@ -357,10 +357,13 @@
 <li>your own tool: a small program that creates an email draft on your computer. You can copy and change the program however you like.</li>
 </ul>
 <p class="mut">The whole kit is a learning exercise. It shows how the controls are designed. It doesn’t make any real AI safe.</p>
-<h2 style="margin-top:44px">What is AL6?</h2>
-<p class="sub">AL6 is INEMA’s take on the level where an AI agent can work on its own and suggest ways to improve how it works. It separates three powers: doing the task, suggesting improvements, and changing the rules about what’s allowed and what the limits are. The agent can have the first two. The third stays out of its reach.</p>
-
-<p class="analogia"><b>Like in everyday life:</b> the intern can draft the letter and suggest a better template. The manager signs it and decides who’s allowed to sign.</p>
+<h2 id="al5-al6" style="margin-top:44px">What changes from AL5 to AL6?</h2>
+<p class="sub">AL6 builds on the same idea as the <a href="https://inematds.github.io/liberdade-de-criar/guia/en/">Liberdade de Criar</a> project. That project asks how AI can improve its own work. Here, the question is how you stay in control of those changes.</p>
+<h3 style="margin-top:24px">AL5 · Autonomy to do the work</h3>
+<p class="sub">The agent follows the rules you set. It drafts responses and checks with you when a request falls outside those rules.</p>
+<h3 style="margin-top:24px">AL6 · Autonomy to improve how the work is done</h3>
+<p class="sub">The agent can also identify a recurring error, propose a change, and test it in an isolated environment. The change goes into use only after an independent review, approval, and a quarantine period.</p>
+<p class="analogia"><b>You govern both levels.</b> The agent can test a better greeting. That does not give it permission to send the email. You set the goals, the limits, and who can approve changes. The agent cannot expand its own permissions.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
@@ -609,7 +612,7 @@
 <details><summary>Does it cost anything?</summary><p>The kit is free and open source. It runs offline and requires no paid services. You use your Claude or Codex subscription to have the AI run it.</p></details>
 <details><summary>Does it actually send emails?</summary><p>No. The simulation only prints the steps each case goes through. The email draft is saved as a file on your computer with no recipient and marked as unsent.</p></details>
 <details><summary>Can I use it with my customer support AI?</summary><p>The kit shows how it works. The AI writes the email, and someone else has permission to send it. The process includes testing, review, quarantine, and a way to pause. Connecting it to a live system is a separate project with safeguards that fit your setup.</p></details>
-<details><summary>What does AL6 mean?</summary><p>AL6 is a level on INEMA’s scale for how independently AI agents can work. At AL5, the agent works on its own. At AL6, it also suggests ways to improve how it works. The scale reflects INEMA’s interpretation and has no official standing.</p></details>
+<details><summary>Does the kit already include AI that improves itself?</summary><p>The kit simulates how an improvement proposal is evaluated. You choose the scenarios and see what passes and what gets blocked. AL6 is a hypothetical level on the INEMA scale, and the exercise neither trains nor modifies a real AI system.</p></details>
 <details><summary>Are we really going to lose control of AI?</summary><p>That’s an open question. The kit shows one way to keep people in charge of the final decision.</p></details>
 </div>
 </div></div></section>
