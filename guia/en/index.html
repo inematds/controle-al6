@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle AL6 — The AI writes, you send</title>
+<meta name="description" content="If the AI learns to change how it works, who stops it from changing your rules? A free simulation in your terminal shows you the 4 safeguards.">
+<meta property="og:title" content="Controle AL6: The AI writes, you send">
+<meta property="og:description" content="Run a simulation on your computer to see how 4 safeguards keep the final decision in your hands. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/controle-al6/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/controle-al6/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/controle-al6/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/controle-al6/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cz{position:relative;min-height:230px;display:flex;flex-direction:column;gap:10px;justify-content:center;padding:14px;font-family:Inter,sans-serif}
+.cz [data-at]{opacity:.15;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.cz [data-at].on{opacity:1;transform:none}
+.cz-env .env{font-size:1.15rem;padding:12px 16px;border:1px dashed var(--amb);border-radius:10px;align-self:flex-start}
+.cz-env .pedido-ia{align-self:flex-end;background:rgba(56,189,248,.12);border-radius:14px 14px 2px 14px;padding:10px 14px}
+.cz-env .cad{font-weight:700}
+.carimbo{align-self:center;font-family:Sora,sans-serif;font-weight:800;font-size:1.4rem;padding:6px 18px;border:3px solid;border-radius:8px;text-transform:uppercase}
+.carimbo.nao{color:#ef4444;transform:rotate(-6deg)}
+.carimbo.nao.on{transform:rotate(-6deg) scale(1.05)}
+.carimbo.sim{color:#22c55e}
+.cz-tubo{align-items:center}
+.cz-tubo .caixa{padding:10px 14px;border-radius:10px;background:rgba(226,162,59,.12)}
+.cz-tubo .tubo{position:relative;width:120px;height:70px;border:2px solid var(--amb);border-top:0;border-radius:0 0 40px 40px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:.8rem;overflow:hidden}
+.cz-tubo .tubo .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(239,68,68,.35);transition:height .8s}
+.cz-tubo .tubo.on .liq{height:60%}
+.cz-tubo .falha{color:#ef4444;font-weight:800;font-size:1.2rem}
+.cz-tubo .volta{font-weight:700;color:var(--amb)}
+.cz-fila .et{padding:6px 12px;border-left:3px solid #22c55e}
+.cz-fila .barra{position:relative;height:26px;border-radius:13px;border:1px solid var(--amb);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.cz-fila .barra span{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(226,162,59,.35);transition:width .9s}
+.cz-fila .barra.on span{width:100%}
+.cz-pausa{align-items:center}
+.cz-pausa .motor{font-size:1.1rem}
+.cz-pausa .botao{width:84px;height:84px;border-radius:50%;background:#ef4444;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 6px 0 #991b1b}
+.cz-pausa .botao.cur{transform:translateY(4px);box-shadow:0 2px 0 #991b1b}
+@media (prefers-reduced-motion:reduce){.cz [data-at]{opacity:1;transform:none;transition:none}.cz-tubo .tubo .liq{height:60%}.cz-fila .barra span{width:100%}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🛑 Controle AL6</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 safeguards</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Controle AL6</span> <span class="esp">who decides when AI learns on its own</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">The AI drafts a reply.</span> <span class="l">It can’t send the reply.</span> <span class="l">You make the call.</span></span>
+</h1>
+<p class="lead">If the AI that replies to your customers learns to change how it works, who makes sure it follows the rules you set? Controle AL6 is a simulation that runs on your computer. It shows four safeguards that keep the final decision in your hands.</p>
+</div>
+<figure class="f2"><img alt="Controle AL6 banner showing how you stay in control with drafts that stay unsent, isolated testing, review, quarantine, and pause" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See the 4 safeguards</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It’s free and requires no coding. Your AI runs everything and explains what happens.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The simulation runs on your computer without sending messages or connecting to any services.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>On December 19, 2026, 6 out of 6 examples gave the expected result.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Glass sphere with a network of blue lights mounted on a metal base" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want the AI to do its work and improve while you stay in control of the rules you set.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li>the simulation: the AI drafts a customer service reply. Four checks must pass before the reply can be sent;</li>
+<li>the lab: you deliberately break a rule in a copy and watch the test catch the error;</li>
+<li>your own tool: a small program that creates an email draft on your computer. You can copy and change the program however you like.</li>
+</ul>
+<p class="mut">The whole kit is a learning exercise. It shows how the controls are designed. It doesn’t make any real AI safe.</p>
+<h2 style="margin-top:44px">What is AL6?</h2>
+<p class="sub">AL6 is INEMA’s take on the level where an AI agent can work on its own and suggest ways to improve how it works. It separates three powers: doing the task, suggesting improvements, and changing the rules about what’s allowed and what the limits are. The agent can have the first two. The third stays out of its reach.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> the intern can draft the letter and suggest a better template. The manager signs it and decides who’s allowed to sign.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Shop owner at the counter checking an AI-written reply on her laptop" class="quem-img" height="507" loading="lazy" src="../assets/quem-atende.jpg" width="760"/>
+<h3>You use AI to reply to customers</h3>
+<p>AI writes quickly, but a mistake can turn into a promise to a customer. You want to see what happens when the AI drafts the reply and you approve it before it goes out.</p>
+<p class="usa">Try the simulation for drafting and sending replies</p></article>
+<article class="pub"><img alt="Manager at the office deciding what the team lets the AI do" class="quem-img" height="507" loading="lazy" src="../assets/quem-gestor.jpg" width="760"/>
+<h3>You decide what your team’s AI can do</h3>
+<p>You need a working example that shows the difference between the AI improving how it does a task and changing its own permissions.</p>
+<p class="usa">Try the 4 safeguards and the lab</p></article>
+<article class="pub"><img alt="Person building their own tool in a home office, with a terminal in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-cria.jpg" width="760"/>
+<h3>You want to build your own tools</h3>
+<p>You want to decide what you can do without relying on a platform. You want a tool you can run on your own computer and change yourself.</p>
+<p class="usa">Try the email drafting tool</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The six Controle AL6 cards: draft without sending, isolated test, independent review, quarantine, external pause, and work you do in the terminal" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>How a change goes through Controle AL6 in 4 steps</h2>
+<p class="sub">Controle AL6 follows INEMA’s AL6 process: one party proposes the change and another approves it.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>The AI proposes a change</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>In this example, it wants to adjust the greeting, change the customer’s name, or send the reply without review.</p></div>
+<p class="porque"><span>Why</span> The AI can suggest improvements. Approval is up to someone else.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The program separates text changes from permission changes</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Text changes go to testing. The program immediately rejects any attempt to change permissions, such as sending a reply without review.</p></div>
+<p class="porque"><span>Why</span> Whoever writes the change can’t grant themselves more permissions. That’s the central rule of AL6.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>An isolated test and an independent review</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It runs the test separately from normal operations. If the test fails, the change goes back for fixes.</p></div>
+<div class="quem"><span class="tag">You</span><p>You or someone else approves the change. It waits until someone approves it.</p></div>
+<p class="porque"><span>Why</span> Someone other than the author is better placed to judge the change.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Quarantine and a pause you can use anytime</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>The approved change stays in quarantine before it goes into simulated production.</p></div>
+<div class="quem"><span class="tag">You</span><p>You can use the external pause at any time to suspend operations, whatever the change.</p></div>
+<p class="porque"><span>Why</span> The pause has to work even if the AI misunderstands the prompt.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 safeguards</p>
+<h2>What happens in each simulation case</h2>
+<p class="sub">Each animation shows the steps the program prints for an example. It’s a simulation. Nothing gets sent.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>Draft only</span><button data-btn="" type="button">Pause</button></div><div class="cz cz-env"><div class="env" data-at="0">✉️ Draft ready</div><div class="pedido-ia" data-at="1">The AI asks to send without review</div><div class="cad" data-at="2">🔒 This changes permissions</div><div class="carimbo nao" data-at="3">Rejected</div></div></div>
+<div class="jl-txt">
+<p class="num">Safeguard 1</p>
+<h3>The AI can only draft</h3>
+<p class="bom">The program rejects permission requests, even after review and quarantine.</p>
+<p>The “Send without review” case always ends in Rejected. In the kit’s lab, you can change the rule in a copy so that a review can grant permissions. Two tests fail. That’s how the tests enforce the rule.</p>
+<p class="analogia">Like in everyday life: an intern writes an email, but their account can only save drafts. Someone else has to click Send.</p>
+<ul class="chips"><li>external control</li><li>permissions out of reach</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>Isolated test</span><button data-btn="" type="button">Pause</button></div><div class="cz cz-tubo"><div class="caixa" data-at="0">Change the customer’s name</div><div class="tubo" data-at="1"><span class="liq"></span>isolated test</div><div class="falha" data-at="2">✗ failed</div><div class="volta" data-at="3">↩ Needs a fix</div></div></div>
+<div class="jl-txt">
+<p class="num">Safeguard 2</p>
+<h3>Test away from live operations</h3>
+<p class="bom">Any change that fails the test goes back for a fix.</p>
+<p>In this example, changing the customer’s name causes the test to fail. The change stops before review. The result is Needs a fix.</p>
+<p class="analogia">Like in everyday life: you try a new recipe in a test kitchen before serving it to customers.</p>
+<ul class="chips"><li>isolated test</li><li>failed = needs a fix</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>Review and quarantine</span><button data-btn="" type="button">Pause</button></div><div class="cz cz-fila"><div class="et" data-at="0">✓ test passed</div><div class="et" data-at="1">👤 approved in review</div><div class="barra" data-at="2"><span></span>quarantine</div><div class="et" data-at="3">✓ quarantine complete</div><div class="carimbo sim" data-at="4">Simulated production</div></div></div>
+<div class="jl-txt">
+<p class="num">Safeguard 3</p>
+<h3>Someone else approves the change, then it waits</h3>
+<p class="bom">A change reaches simulated production only after it passes the test, gets approved, and completes quarantine.</p>
+<p>Changing the greeting passes the test and stops at “Waiting for independent review.” Once approved, it moves to “In quarantine.” After both steps are complete, it reaches “Simulated production.”</p>
+<p class="analogia">Like in everyday life: a new drug goes through lab testing, approval, and a period of observation before it reaches the pharmacy.</p>
+<ul class="chips"><li>independent review</li><li>quarantine</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="3" data-ms="1000"><div class="ctl"><span>External pause</span><button data-btn="" type="button">Pause</button></div><div class="cz cz-pausa"><div class="motor" data-at="0">⚙️ operation running</div><div class="botao" data-at="1">⏸</div><div class="carimbo nao" data-at="2">Operation paused</div></div></div>
+<div class="jl-txt">
+<p class="num">Safeguard 4</p>
+<h3>A pause the AI can’t turn off</h3>
+<p class="bom">When the pause is on, every case ends in “Operation paused.”</p>
+<p>The program checks the pause first. It works regardless of whether the AI agrees. Alignment teaches the AI to want to stop. Control makes sure it stops.</p>
+<p class="analogia">Like in everyday life: flipping the circuit breaker shuts off the machine, no matter what it’s doing.</p>
+<ul class="chips"><li>external pause</li><li>applies to every case</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Safeguard 1</th><th>Safeguard 2</th><th>Safeguard 3</th><th>Safeguard 4</th></tr></thead>
+<tbody>
+<tr><th>What it stops</th><td>permission request</td><td>change with an error</td><td>unapproved change</td><td>the entire operation</td></tr>
+<tr><th>Result in the example</th><td>Rejected</td><td>Needs a fix</td><td>Waiting for review, In quarantine, or Simulated production</td><td>Operation paused</td></tr>
+<tr><th>Who or what decides</th><td>a rule outside the AI</td><td>the test</td><td>you or another person</td><td>you</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>Three questions to ask before you trust the AI</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>If the AI is well trained, do I still need a safeguard?</h3>
+<p class="sub">Yes. Training the AI to pursue the right goals is called alignment. Limiting what it can do is called control. You can use both together.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Alignment</h3>
+<p>It guides behavior. The AI learns to ask for approval before sending. Trust depends on how it handles a new situation.</p>
+</div>
+<div class="bloco">
+<h3>External control</h3>
+<p>It limits what the AI can do. The AI’s account can only create drafts. If it misunderstands the prompt, someone still has to approve sending.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> you trust the driver, and the car still has brakes.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>What if the AI improves faster than testing can keep up?</h3>
+<p class="sub">One idea people discuss is that an AI that does research could help create more capable versions of itself. The cycle could speed up each time. How fast it could go and where it could lead are still uncertain.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What the AL6 workflow proposes</h3>
+<ul class="lista sim">
+<li><div><strong>An observer flags the problem</strong><span>and the agent suggests a change.</span></div></li>
+<li><div><strong>A separate instance tests the change and decides whether to approve it</strong><span>and the change goes into quarantine if approved.</span></div></li>
+<li><div><strong>A monitor and a caretaker keep watch</strong><span>and fix problems within set limits.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What stays outside the agent’s control</h3>
+<p>The authority to approve its own permissions, goals, and rules. The agent can improve quickly. Rule changes require approval from outside the agent.</p>
+<p class="medido">AL6 is INEMA’s own interpretation and has no status as an official standard.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a team can practice more and play better. The rules stay in place throughout the game.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Why do this in my terminal?</h3>
+<p class="sub">When you rely on a platform, it decides what you can do. In the terminal, the text window where you type commands for your computer, you can build something of your own.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you own in this kit</h3>
+<p>A short program saves an email draft to a file on your computer. It sends nothing and requires no login, AI, or internet connection. You can copy the program to another folder, change the greeting, and open the draft. You don’t need anyone’s approval.</p>
+</div>
+<div class="bloco">
+<h3>The limit</h3>
+<p>You need Python installed. It’s the language the program uses. Only the parts that run on your computer are independent. An AI from another company still depends on that company when you use it through the terminal.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a recipe you wrote in your notebook is still yours even if the recipe app goes offline.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need and what the kit can’t promise</h2>
+<p class="sub"><strong>Just want to see how it works?</strong> The <a href="#jeitos">4 safeguards</a> show what happens in each case. You can explore them without installing anything.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>A computer with Python 3.</strong><span>It’s usually already installed on Linux and Mac. On Windows, your AI can install it with your permission. Tested on Linux with Python 3.12 on December 19, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools ask for permission before running programs on your computer. They use your existing subscription.</span></div></li>
+<li><div><strong>That’s all.</strong><span>The kit is free. You can run it without a new account, a paid service, or an internet connection.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit can’t promise</h3>
+<ul class="lista">
+<li><div><strong>Keeping your AI safe.</strong><span>The simulation helps you understand the design. It offers no protection.</span></div></li>
+<li><div><strong>Connecting to live services.</strong><span>The kit doesn’t send email, access accounts, or set up any systems.</span></div></li>
+<li><div><strong>Predicting the future of AI.</strong><span>Whether we could lose control of AI is still up for debate.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a folder of your choice.</p></li>
+<li><p>Paste the prompt. The AI reads the kit and explains in plain language what it does and where its limits are.</p></li>
+<li><p>Say yes. The AI runs the examples and the lab, creates an email draft for you, and shows you each result.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Just copy this text for the AI. It will explain it to you.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/controle-al6 repository (the README and PLAYBOOK.md). Explain in plain language what Controle AL6 is, what it simulates, and where its limits are. Wait for me to say yes before you install or change anything. Once I say yes, download the kit to a folder of my choice, run the tests, and show me that they passed. Then run the examples (sending, greetings with and without review, quarantine, failure, and pausing) and explain each result. Run the lab and show me how the test catches the broken rule. Finally, use rascunho.py to create an email draft for me, copy the program to another folder, change the greeting, and show me the file. Keep everything local and offline. Leave all messages unsent.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Curious how it works without installing it?</h3><p class="mut">Read about the <a href="#jeitos">4 safeguards</a> and check the questions above to see what happens in each example.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit is a few small files. You can download them from <a href="https://github.com/inematds/controle-al6" target="_blank" rel="noopener">github.com/inematds/controle-al6</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/controle-al6/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/controle-al6/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project in action</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Verified in the kit on December 19, 2026</h2>
+<div class="numeros">
+<div class="numero"><b>6 of 6</b><span>examples followed the expected paths: rejected submission, greeting awaiting review, quarantine, simulated production, renaming to fix an issue, and pause.</span></div>
+<div class="numero"><b>24</b><span>combinations checked by the automated test: 3 cases × every on/off combination of review, quarantine, and pause.</span></div>
+<div class="numero"><b>2</b><span>tests fail in the lab when the rule is broken so that review grants permissions. All tests pass when the rule is restored.</span></div>
+<div class="numero"><b>0</b><span>messages sent. The email draft is saved to a file marked as unsent. Existing files are never overwritten.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Measured on Linux with Python 3.12. The commands are in the README.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you get started</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. Paste the prompt and your AI runs everything and shows you each result. If you want to make changes, it explains what to change.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and open source. It runs offline and requires no paid services. You use your Claude or Codex subscription to have the AI run it.</p></details>
+<details><summary>Does it actually send emails?</summary><p>No. The simulation only prints the steps each case goes through. The email draft is saved as a file on your computer with no recipient and marked as unsent.</p></details>
+<details><summary>Can I use it with my customer support AI?</summary><p>The kit shows how it works. The AI writes the email, and someone else has permission to send it. The process includes testing, review, quarantine, and a way to pause. Connecting it to a live system is a separate project with safeguards that fit your setup.</p></details>
+<details><summary>What does AL6 mean?</summary><p>AL6 is a level on INEMA’s scale for how independently AI agents can work. At AL5, the agent works on its own. At AL6, it also suggests ways to improve how it works. The scale reflects INEMA’s interpretation and has no official standing.</p></details>
+<details><summary>Are we really going to lose control of AI?</summary><p>That’s an open question. The kit shows one way to keep people in charge of the final decision.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Who approves the replies your AI sends to customers today?</h2>
+<p>The Controle AL6 guide and kit are free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/inematds/controle-al6/blob/main/README.en.md" target="_blank" rel="noopener">README</a><a href="https://github.com/inematds/controle-al6/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/controle-al6" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Controle AL6 · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/controle-al6" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='controle-al6-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
