@@ -16,6 +16,8 @@ Guía completa (página de presentación y paso a paso): **https://inematds.gith
 
 Construir desde cero: **[PLAYBOOK.md](PLAYBOOK.md)**
 
+🎬 Video (en portugués): [Si una IA crea la próxima IA, ¿quién decide cuándo está lista?](https://www.youtube.com/watch?v=5hjeEPI6uCw) (3:47)
+
 ## Para empezar, pega esta solicitud en tu IA (Claude Code o Codex)
 
 ```

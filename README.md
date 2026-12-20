@@ -16,6 +16,8 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/controle-a
 
 Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)**
 
+🎬 Vídeo: [Se uma IA criar a próxima IA, quem decide quando ela está pronta?](https://www.youtube.com/watch?v=5hjeEPI6uCw) (3:47)
+
 ## Para começar, cole este pedido na sua IA (Claude Code ou Codex)
 
 ```

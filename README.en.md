@@ -16,6 +16,8 @@ Full guide (overview and step-by-step instructions) — **https://inematds.githu
 
 Build it from scratch with **[PLAYBOOK.md](PLAYBOOK.md)**
 
+🎬 Video (in Portuguese): [If an AI creates the next AI, who decides when it’s ready?](https://www.youtube.com/watch?v=5hjeEPI6uCw) (3:47)
+
 ## To get started, paste this request into your AI assistant (Claude Code or Codex)
 
 ```
