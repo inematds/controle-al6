@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "aly_GlDIivE",
+   "titulo": "Se a plataforma fechar, o que sobra seu? Crie no terminal e teste o controle da IA",
+   "data": "2026-12-22",
+   "canal": "",
+   "tipo": "demo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
    "id": "5hjeEPI6uCw",
    "titulo": "Se uma IA criar a próxima IA, quem decide quando ela está pronta? Controle AL6",
    "data": "2026-12-19",
