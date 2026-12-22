@@ -18,6 +18,8 @@ Build it from scratch with **[PLAYBOOK.md](PLAYBOOK.md)**
 
 🎬 Video (in Portuguese): [If an AI creates the next AI, who decides when it’s ready?](https://www.youtube.com/watch?v=5hjeEPI6uCw) (3:47)
 
+🎬 Step-by-step terminal video (in Portuguese): [If the platform shuts down, what do you still own? Build in the terminal and test how much control you have over AI](https://www.youtube.com/watch?v=aly_GlDIivE) (4:18)
+
 ## To get started, paste this request into your AI assistant (Claude Code or Codex)
 
 ```

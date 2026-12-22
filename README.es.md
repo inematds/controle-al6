@@ -18,6 +18,8 @@ Construir desde cero: **[PLAYBOOK.md](PLAYBOOK.md)**
 
 🎬 Video (en portugués): [Si una IA crea la próxima IA, ¿quién decide cuándo está lista?](https://www.youtube.com/watch?v=5hjeEPI6uCw) (3:47)
 
+🎬 Video paso a paso en la terminal (en portugués): [Si la plataforma cierra, ¿qué sigue siendo tuyo? Crea en la terminal y pon a prueba tu control sobre la IA](https://www.youtube.com/watch?v=aly_GlDIivE) (4:18)
+
 ## Para empezar, pega esta solicitud en tu IA (Claude Code o Codex)
 
 ```
