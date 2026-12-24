@@ -46,6 +46,24 @@ Cuando dependes de una plataforma, ella decide qué puedes hacer. `rascunho.py` 
 
 El kit consta de unos pocos archivos pequeños y no requiere instalador. Repositorio: **https://github.com/inematds/controle-al6**
 
+## Qué incluye el kit
+
+Este kit te ayuda a entender, mediante una simulación, cómo mantener la última palabra cuando la IA propone cambios y a crear tu propia herramienta, que funciona en tu computadora. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Simulación de las cuatro barreras](controle.py)**: muestra por qué pasos pasan tres propuestas de la IA, que pueden rechazarse, devolverse para corregirlas, suspenderse o aceptarse.
+- **[Laboratorio de la regla alterada](exemplos/laboratorio.sh)**: alteras a propósito la regla de permisos en una copia, ves cómo la prueba detecta el error y luego restauras la regla.
+- **[Creador de borradores de correo electrónico](rascunho.py)**: crea en tu computadora un archivo de correo electrónico con el nombre y el texto que elijas, sin enviar nada.
+
+**Qué más incluye**
+
+- **[Demostración de copia y modificación](exemplos/portabilidade.sh)**: copias el creador de borradores en otra carpeta, cambias el saludo y revisas los dos borradores generados.
+- **[Prueba de las 24 combinaciones](test_controle.py)**: comprueba si cada caso termina como se espera, con y sin revisión, cuarentena (período de espera) y pausa.
+- **[Playbook, el manual para armar el kit (en portugués)](PLAYBOOK.md)**: te enseña a armar todo desde una carpeta vacía e incluye el código, las comprobaciones y una instrucción lista para tu IA.
+- **[Lectura de apoyo en PDF](arquivos/IA_Controle_AL6.pdf)**: resume en 5 páginas el debate sobre el control de la IA y aplica esas ideas a la escala de autonomía de INEMA.
+- **[Programas y manual en un solo archivo](arquivos/controle-al6.zip)**: reúne los programas, los ejemplos, la prueba y el manual en un archivo comprimido. El PDF de apoyo se descarga por separado.
+
 ---
 
 ## Instalación técnica

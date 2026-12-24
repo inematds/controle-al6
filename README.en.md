@@ -46,6 +46,24 @@ When you depend on a platform, it decides what you can do. With `rascunho.py`, y
 
 The kit consists of a few small files and needs no installer. Get it from **https://github.com/inematds/controle-al6**
 
+## What’s in the kit
+
+This kit helps you see in a simulation how to keep the final say when the AI proposes changes and build your own tool that runs on your computer. Here’s what you get:
+
+**The main parts**
+
+- **[Simulation of the four safeguards](controle.py)**: shows what happens to three AI proposals, which can be rejected, sent back for a fix, paused, or accepted.
+- **[Lab for breaking a rule](exemplos/laboratorio.sh)**: breaks the permission rule in a copy, shows the test catch the error, and then restores the rule.
+- **[Email draft creator](rascunho.py)**: creates an email draft file on your computer with the name and text you choose without sending anything.
+
+**What else is included**
+
+- **[Copy and edit demo](exemplos/portabilidade.sh)**: copies the email draft creator to another folder, changes the greeting, and checks both drafts it creates.
+- **[Test of all 24 combinations](test_controle.py)**: checks that each case ends as expected with and without review, quarantine (a waiting period), and the pause.
+- **[Playbook for building the kit (in Portuguese)](PLAYBOOK.md)**: shows you how to build everything from an empty folder, with the code, checks, and a ready-to-use prompt for your AI.
+- **[Background reading (PDF)](arquivos/IA_Controle_AL6.pdf)**: summarizes the debate over how to keep AI under control in five pages and applies those ideas to INEMA’s autonomy scale.
+- **[Programs and playbook in one download](arquivos/controle-al6.zip)**: bundles the programs, examples, test, and playbook in one compressed file, with the background PDF available as a separate download.
+
 ---
 
 ## Technical setup

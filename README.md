@@ -46,6 +46,24 @@ Quando você depende de uma plataforma, ela decide o que você pode ou não faze
 
 Não há instalador: são poucos arquivos pequenos. Repositório: **https://github.com/inematds/controle-al6**
 
+## O que vem no kit
+
+Este kit serve para você entender, numa simulação, como manter a decisão final quando a IA propõe mudanças, e para criar uma ferramenta sua que roda no seu computador. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Simulação das quatro travas](controle.py)**: mostra o caminho de três propostas da IA, que podem ser rejeitadas, devolvidas para correção, suspensas ou aceitas.
+- **[Laboratório da regra estragada](exemplos/laboratorio.sh)**: estraga a regra de permissão numa cópia, mostra o teste pegando o erro e depois restaura a regra.
+- **[Criador de rascunho de e-mail](rascunho.py)**: cria no seu computador um arquivo de e-mail com o nome e o texto que você escolhe, sem enviar nada.
+
+**O que vem junto**
+
+- **[Demonstração de cópia e mudança](exemplos/portabilidade.sh)**: copia o criador de rascunho para outra pasta, muda a saudação e confere os dois e-mails gerados.
+- **[Teste das 24 combinações](test_controle.py)**: confere se cada caso termina como esperado, com e sem revisão, quarentena (período de espera) e pausa.
+- **[Playbook, o manual de construção](PLAYBOOK.md)**: ensina a montar tudo da pasta vazia, com os códigos, as conferências e um pedido pronto para a sua IA.
+- **[Leitura de apoio em PDF](arquivos/IA_Controle_AL6.pdf)**: resume em 5 páginas o debate sobre o controle da IA e aplica as ideias à escala de autonomia do INEMA.
+- **[Programas e manual em um arquivo só](arquivos/controle-al6.zip)**: reúne programas, exemplos, teste e manual num arquivo compactado; o PDF de apoio não está nele e é baixado à parte.
+
 ---
 
 ## Instalação técnica
