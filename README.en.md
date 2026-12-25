@@ -46,6 +46,13 @@ When you depend on a platform, it decides what you can do. With `rascunho.py`, y
 
 The kit consists of a few small files and needs no installer. Get it from **https://github.com/inematds/controle-al6**
 
+## How much it costs
+
+The guide and the kit are free, and the programs run on your computer with no usage fees. All you need is Python 3, which is free. If you want the AI to do the steps for you, use your Claude Code or Codex subscription: check the price on the official website.
+
+- **🧠 AI:** If you paste the ready-made prompt, your AI reads the kit, explains it, runs the steps with your permission, and shows you the results. This counts toward your plan's limit.
+- **⚙️ Software, no AI:** The simulation of the four safeguards, the tests, the lab, and the draft creator run on Python and Bash alone. They don't call any AI and don't cost anything.
+
 ## What’s in the kit
 
 This kit helps you see in a simulation how to keep the final say when the AI proposes changes and build your own tool that runs on your computer. Here’s what you get:

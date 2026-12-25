@@ -46,6 +46,13 @@ Cuando dependes de una plataforma, ella decide qué puedes hacer. `rascunho.py` 
 
 El kit consta de unos pocos archivos pequeños y no requiere instalador. Repositorio: **https://github.com/inematds/controle-al6**
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y los programas se ejecutan en tu computadora sin cobrar por uso. Solo necesitas Python 3, que es gratis. Si quieres que la IA haga los pasos por ti, usa tu suscripción de Claude Code o de Codex: consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Si pegas la solicitud lista, tu IA lee el kit, lo explica, ejecuta los pasos con tu permiso y muestra los resultados. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La simulación de las cuatro barreras, las pruebas, el laboratorio y el creador de borradores se ejecutan solo con Python y Bash. No llaman a ninguna IA y no gastan nada.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a entender, mediante una simulación, cómo mantener la última palabra cuando la IA propone cambios y a crear tu propia herramienta, que funciona en tu computadora. Para eso, recibes lo siguiente:

@@ -46,6 +46,13 @@ Quando você depende de uma plataforma, ela decide o que você pode ou não faze
 
 Não há instalador: são poucos arquivos pequenos. Repositório: **https://github.com/inematds/controle-al6**
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e os programas rodam no seu computador sem cobrar por uso. Você só precisa do Python 3, que é grátis. Se quiser que a IA faça os passos por você, use a sua assinatura do Claude Code ou do Codex: confira o preço no site oficial.
+
+- **🧠 IA:** Se você colar o pedido pronto, a sua IA lê o kit, explica, roda os passos com o seu sim e mostra os resultados. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A simulação das quatro travas, os testes, o laboratório e o criador de rascunho rodam só com Python e Bash. Não chamam IA e não gastam nada.
+
 ## O que vem no kit
 
 Este kit serve para você entender, numa simulação, como manter a decisão final quando a IA propõe mudanças, e para criar uma ferramenta sua que roda no seu computador. Para isso, você recebe:
