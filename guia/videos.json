@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "JP-whZEtrQI",
+   "titulo": "Quem deu à IA o direito de apertar enviar? Controle AL6 na prática",
+   "data": "2026-12-28",
+   "canal": "",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
    "id": "aly_GlDIivE",
    "titulo": "Se a plataforma fechar, o que sobra seu? Crie no terminal e teste o controle da IA",
    "data": "2026-12-22",
