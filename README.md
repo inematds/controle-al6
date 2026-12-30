@@ -30,6 +30,8 @@ Leia o repositório https://github.com/inematds/controle-al6 (o README e o PLAYB
 
 ## A ideia: AL6 e as três autonomias
 
+> 🪜 **A escada completa, do AL1 ao AL7, com exemplos e quando subir de nível:** [Níveis de autonomia da IA](https://www.inema.club/ia/niveis-de-autonomia-da-ia/), no INEMA.CLUB. É a definição atual da escada; se algum nível estiver descrito de outro jeito aqui, vale a de lá.
+
 AL6 é uma leitura do INEMA (não um padrão oficial) para o nível em que o agente, além de operar sozinho, propõe melhorias no próprio funcionamento. Separe três poderes:
 
 - **operar** — fazer a tarefa;
